@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-23
+
 ### 变更（自定义域名 carboncmdr.com，2026-12-23）
 
 - **为什么改**：用户 2026-12-23 注册了 carboncmdr.com，把站点从 `carboncmdr.github.io` 迁到自有域名（301 能力、独立权重、品牌一致性）。
