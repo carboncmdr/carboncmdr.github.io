@@ -11,4 +11,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://carboncmdr.github.io/sitemap.xml
+Sitemap: https://carboncmdr.com/sitemap.xml

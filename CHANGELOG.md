@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 变更（自定义域名 carboncmdr.com，2026-12-23）
+
+- **为什么改**：用户 2026-12-23 注册了 carboncmdr.com，把站点从 `carboncmdr.github.io` 迁到自有域名（301 能力、独立权重、品牌一致性）。
+- **改了什么**：① 新增 `docs/CNAME`（内容 `carboncmdr.com`）——Pages 从 `main /docs` 发布，CNAME 必须放在源目录；② `build.py` 的 `SITE` 常量从 `https://carboncmdr.github.io` 改成 `https://carboncmdr.com`，重新生成 28 篇文章、首页、sitemap、llms.txt、feed 的 canonical 与内部链接。
+- **DNS（Cloudflare）**：4 条 A（185.199.108-111.153）、4 条 AAAA（2606:50c0:8000-8003::153）、`www` CNAME → `carboncmdr.github.io`，全部 DNS only（灰云）。已用 dig 验证生效。
+- **验证**：canonical 与 sitemap 均已指向新域名；`validate.py` 通过。
+
 ## [1.12.1] - 2026-12-18
 
 ### 修复（README 与 deploy.py 里残留的旧仓库地址，2026-12-18）

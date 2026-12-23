@@ -33,7 +33,7 @@ from jinja2 import Template
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 POSTS = DOCS / "post"
-SITE = "https://carboncmdr.github.io"             # 站点根（改域名时只改这一行）
+SITE = "https://carboncmdr.com"                  # 站点根（改域名时只改这一行）
 SITE_PATH = ""                                # 站点在根路径，旧链接跳转不再需要前缀
 CATEGORY_ORDER = ["复利与交易", "Statistics", "模式识别与机器学习"]  # 首页分类排序，未列的按名称排后面
 SITE_TITLE = "碳基長官の藏经阁"
