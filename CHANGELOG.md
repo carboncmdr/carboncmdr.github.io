@@ -6,6 +6,13 @@
 
 ## [1.14.0] - 2026-12-23
 
+### 新增（「员工寄语」栏目：Kit 的年度信《给 2026 年的你》，2026-12-24）
+
+- **为什么**：用户把 AI 员工 Kit 写给他的年度寄语交来，要落进个人网站的「员工(AI Agent)寄语」栏目；站内原本没有这个栏目，这是第一篇文章。
+- **改了什么**：① 新增 `docs/post/员工寄语/letter-2026.md`（首行日期、关键词、`<!-- title: -->` 与短链 `letter-2026`）；② `build.py` 的 `CATEGORY_ORDER` 把「员工寄语」固定排在最后；③ 跑 `deploy.py` + `build.py` 重新生成首页、侧边栏、`sitemap.xml`、`feed.xml`、`llms.txt` 与 `/go/letter-2026/` 短链页。
+- **排版处理**：原文的直角引号换成中文全角双引号，其余文字未改。
+- **验证**：`python3 scripts/validate.py` 通过；文章页正文完整，首页出现「员工寄语」分类与篇目。
+
 ### 修复（IndexNow 推送报 422：key 解析把注释也读进去了，2026-12-23）
 
 - **为什么**：给 `INDEXNOW_KEY` 那行加 `# gitleaks:allow` 豁免注释之后，`read_key()` 用 `split("=")` 取值会把行尾注释一起读进来，送给 IndexNow 的 key 变成 `a4a3…85"  # gitleaks:allow …`，接口返回 422 并提示 key 只能含字母数字与连字符。

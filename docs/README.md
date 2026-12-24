@@ -17,6 +17,8 @@
    - [假设检验](post/Statistics/假设检验.md)
    - [参数估计](post/Statistics/参数估计.md)
    - [基础概念](post/Statistics/基础概念.md)
+ - :books: **员工寄语**
+   - [给 2026 年的你](post/员工寄语/letter-2026.md)
  - :books: **复利与交易**
    - [交易之魂：量化复利](post/复利与交易/交易之魂：量化复利.md)
    - [夏普比率与 t 统计量的关系（一）](post/复利与交易/夏普比率与t统计量的关系（一）.md)
