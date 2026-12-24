@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-23
+
 ### 修复（IndexNow 推送报 422：key 解析把注释也读进去了，2026-12-23）
 
 - **为什么**：给 `INDEXNOW_KEY` 那行加 `# gitleaks:allow` 豁免注释之后，`read_key()` 用 `split("=")` 取值会把行尾注释一起读进来，送给 IndexNow 的 key 变成 `a4a3…85"  # gitleaks:allow …`，接口返回 422 并提示 key 只能含字母数字与连字符。
