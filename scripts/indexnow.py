@@ -30,11 +30,16 @@ LOC_RE = re.compile(r"<loc>([^<]+)</loc>")
 
 
 def read_key() -> str:
-    """从 build.py 读 INDEXNOW_KEY，避免两处维护同一串字符。"""
-    for line in (ROOT / "build.py").read_text(encoding="utf-8").splitlines():
-        if line.startswith("INDEXNOW_KEY"):
-            return line.split("=", 1)[1].strip().strip('"').strip("'")
-    sys.exit("build.py 里找不到 INDEXNOW_KEY")
+    """从 build.py 读 INDEXNOW_KEY，避免两处维护同一串字符。
+
+    用正则只取引号里的内容——那一行尾可能带 `# gitleaks:allow …` 注释，
+    按等号切再 strip 会把注释一起带进来（踩过一次，IndexNow 报 key 无效）。
+    """
+    text = (ROOT / "build.py").read_text(encoding="utf-8")
+    m = re.search(r'INDEXNOW_KEY\s*=\s*["\']([^"\']+)["\']', text)
+    if not m:
+        sys.exit("build.py 里找不到 INDEXNOW_KEY")
+    return m.group(1)
 
 
 def sitemap_urls() -> list[str]:
@@ -54,12 +59,20 @@ def submit(urls: list[str], key: str) -> None:
     req = urllib.request.Request(
         ENDPOINT,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json; charset=utf-8"},
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            # IndexNow 会拒 Python-urllib 的默认 UA（实测 422），必须显式声明
+            "User-Agent": "carboncmdr-indexnow/1.0 (+https://carboncmdr.com/)",
+        },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        code = resp.status
-        body = resp.read().decode("utf-8", "replace")[:400]
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            code = resp.status
+            body = resp.read().decode("utf-8", "replace")[:400]
+    except urllib.error.HTTPError as e:
+        code = e.code
+        body = e.read().decode("utf-8", "replace")[:400]
     meaning = {
         200: "已接受",
         202: "已接受，等待处理",
