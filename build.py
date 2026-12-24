@@ -55,6 +55,9 @@ FENCE = re.compile(r"^\s*(```|~~~)")
 
 SITE_TAGLINE = "量化交易 · 统计检验 · 机器学习"
 
+# IndexNow 的 key（Bing / Yandex 等共享）。文件必须放在站点根，内容就是 key 本身。
+INDEXNOW_KEY = "a4a3a7c9dcf99f9b1c7ffb68f6079a85"  # gitleaks:allow —— IndexNow 的公开验证串，本就要放在站点根供爬虫读取
+
 # 站点图标：深色圆角底 + 亮色六边形（碳环）+ 中心圆点。纯 SVG，16px 下轮廓仍清晰。
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <rect width="64" height="64" rx="14" fill="#0d1117"/>
@@ -728,6 +731,8 @@ def build_assets(check: bool) -> None:
     assets = DOCS / "assets"
     assets.mkdir(exist_ok=True)
     (DOCS / "favicon.svg").write_text(FAVICON.strip() + "\n", encoding="utf-8")
+    # IndexNow 验证文件：https://carboncmdr.com/<key>.txt
+    (DOCS / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
     (assets / "site.css").write_text(CSS.strip() + "\n", encoding="utf-8")
     src = ROOT / "tmp" / "node" / "node_modules" / "katex" / "dist" / "katex.min.css"
     if src.exists():

@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 新增（IndexNow 主动推送，2026-12-23）
+
+- **为什么**：等搜索引擎自己发现新文章太慢；IndexNow 是主动推送接口，Bing / Yandex / Seznam 共享。ChatGPT 的搜索用的是 Bing 索引，所以这条路对 GEO 比 SEO 更直接。
+- **改了什么**：① `build.py` 加 `INDEXNOW_KEY` 常量并在 `build_assets()` 生成站点根的 `<key>.txt`（IndexNow 的所有权验证文件）；② 新增 `scripts/indexnow.py`——从 sitemap 读全部 URL，批量 POST 到 `api.indexnow.org`，支持 `--only` 与 `--dry-run`。
+- **用法**：`python3 scripts/indexnow.py`（发新文章后跑一次，或改完内容后跑）。
+- **验证**：`--dry-run` 正确列出 29 个 URL；脚本语法检查通过。
+
 ## [1.13.0] - 2026-12-23
 
 ### 变更（自定义域名 carboncmdr.com，2026-12-23）
