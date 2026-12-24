@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### 修复（IndexNow 推送报 422：key 解析把注释也读进去了，2026-12-23）
+
+- **为什么**：给 `INDEXNOW_KEY` 那行加 `# gitleaks:allow` 豁免注释之后，`read_key()` 用 `split("=")` 取值会把行尾注释一起读进来，送给 IndexNow 的 key 变成 `a4a3…85"  # gitleaks:allow …`，接口返回 422 并提示 key 只能含字母数字与连字符。
+- **改了什么**：`read_key()` 改用正则只取引号内的内容；请求头补 `User-Agent`（IndexNow 会拒 `Python-urllib` 的默认 UA）；`HTTPError` 现在会打印响应 body，不再只抛异常。
+- **验证**：`python3 scripts/indexnow.py` 返回 `HTTP 200 — 已接受`，29 个 URL 全部推送。
+
 ### 新增（IndexNow 主动推送，2026-12-23）
 
 - **为什么**：等搜索引擎自己发现新文章太慢；IndexNow 是主动推送接口，Bing / Yandex / Seznam 共享。ChatGPT 的搜索用的是 Bing 索引，所以这条路对 GEO 比 SEO 更直接。
