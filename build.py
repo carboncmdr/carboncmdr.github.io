@@ -494,14 +494,14 @@ def build_post(post: Post, all_posts: list[Post], check: bool) -> list[str]:
     pager = []
     if prev_p:
         pager.append(
-            f'<a class="prev" href="{quote(prev_p.category)}/{quote(prev_p.stem)}/">'
+            f'<a class="prev" href="../../{quote(prev_p.category)}/{quote(prev_p.stem)}/">'
             f'<span class="label">← 上一篇</span>{prev_p.title}</a>'
         )
     else:
         pager.append("<span></span>")
     if next_p:
         pager.append(
-            f'<a class="next" href="{quote(next_p.category)}/{quote(next_p.stem)}/">'
+            f'<a class="next" href="../../{quote(next_p.category)}/{quote(next_p.stem)}/">'
             f'<span class="label">下一篇 →</span>{next_p.title}</a>'
         )
     else:
